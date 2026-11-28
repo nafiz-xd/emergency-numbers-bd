@@ -6,104 +6,126 @@
 <title>Emergency Numbers BD — জরুরি নম্বর বাংলাদেশ</title>
 <meta name="description" content="Verified emergency numbers for Bangladesh: 999, police, fire service, ambulance, hospitals, utilities and helplines. Tap to call. Works offline.">
 <style>
-:root{--red:#c8102e;--red-dark:#8f0b20;--red-soft:#fff1f2;--ink:#1a1a1e;--muted:#5b5b66;--line:#ececf1;--card:#fff;--bg:#fafafa;--green:#0a7a3d;--amber:#b45309}
+:root{--red:#c8102e;--red-dark:#a50d26;--red-soft:#fdf2f2;--ink:#1c1917;--muted:#57534e;--faint:#78716c;--line:#e7e5e4;--line-dark:#d6d3d1;--card:#fff;--bg:#faf9f7;--green:#0a7a3d;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
 a{color:inherit}
-.topbar{background:var(--red);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:20}
-.topbar .brand{font-weight:800;letter-spacing:.02em;font-size:15px}
-.topbar .brand small{display:block;font-weight:500;font-size:12px;opacity:.9}
-.lang-btn{background:#fff;color:var(--red);border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:13px}
-.hero{background:linear-gradient(135deg,#c8102e,#7f0d1f);color:#fff;padding:28px 16px 22px;text-align:center}
-.hero h1{font-size:clamp(24px,6vw,40px);line-height:1.15;font-weight:900}
-.hero p{opacity:.92;margin-top:8px;max-width:640px;margin-left:auto;margin-right:auto;font-size:15px}
-.call999{display:inline-flex;flex-direction:column;align-items:center;background:#fff;color:var(--red);border-radius:20px;padding:14px 28px;margin-top:18px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .15s}
-.call999:hover{transform:scale(1.04)}
-.call999 b{font-size:44px;line-height:1;letter-spacing:.05em}
-.call999 span{font-size:13px;font-weight:700}
-.hero .note{font-size:12.5px;opacity:.85;margin-top:12px}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button{font-family:inherit}
+svg{flex:none}
+.topbar{background:var(--red);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:20}
+.topbar .brand{font-weight:500;font-size:16px;display:flex;align-items:center;gap:8px}
+.topbar .brand svg{width:18px;height:18px}
+.topbar .brand small{display:block;font-weight:400;font-size:12px;opacity:.9}
+.lang-btn{background:#fff;color:var(--red);border:0;border-radius:8px;padding:8px 12px;font-weight:500;cursor:pointer;font-size:13px;transition:background-color .15s var(--ease)}
+.lang-btn:hover{background:var(--red-soft)}
+.hero{background:var(--red);color:#fff;padding:28px 16px 24px;text-align:center}
+.hero h1{font-size:clamp(24px,6vw,32px);line-height:1.2;font-weight:500}
+.hero p{opacity:.92;margin-top:8px;max-width:640px;margin-left:auto;margin-right:auto;font-size:16px}
+.call999{display:inline-flex;flex-direction:column;align-items:center;background:#fff;color:var(--red);border-radius:16px;padding:16px 28px;margin-top:20px;text-decoration:none;transition:background-color .15s var(--ease)}
+.call999:hover{background:var(--red-soft)}
+.call999 b{font-size:44px;line-height:1;letter-spacing:.02em;font-weight:500;font-variant-numeric:tabular-nums}
+.call999 span{font-size:13px;font-weight:500}
+.hero .note{font-size:12px;opacity:.85;margin-top:12px}
 .controls{max-width:1080px;margin:0 auto;padding:16px 16px 0}
 .search-wrap{position:relative}
-.search-wrap input{width:100%;padding:15px 46px 15px 16px;border:2px solid var(--line);border-radius:14px;font-size:16px;background:#fff;outline:none}
+.search-wrap input{width:100%;padding:16px 48px 16px 16px;border:2px solid var(--line);border-radius:10px;font-size:16px;background:#fff;outline:none;font-family:inherit}
 .search-wrap input:focus{border-color:var(--red)}
-.search-wrap .mag{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--muted)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
-.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer}
+.search-wrap .mag{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--muted);display:flex;align-items:center}
+.search-wrap .mag svg{width:18px;height:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease)}
+.chip:hover{background:#f5f5f4}
+.chip svg{width:16px;height:16px}
 .chip.active{background:var(--red);border-color:var(--red);color:#fff}
-.chip.fav.active{background:#b45309;border-color:#b45309}
-select{padding:9px 12px;border:1.5px solid var(--line);border-radius:999px;font-size:13.5px;font-weight:600;background:#fff;cursor:pointer}
-.filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
-.count{color:var(--muted);font-size:13px;margin:4px 0 14px}
-.fav-strip{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:12px 14px;margin:0 0 14px;display:none}
+.chip.active:hover{background:var(--red-dark)}
+.chip.fav.active{background:var(--ink);border-color:var(--ink);color:#fff}
+select{padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;font-size:14px;font-weight:500;background:#fff;cursor:pointer;font-family:inherit}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 16px;font-variant-numeric:tabular-nums}
+.fav-strip{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:0 0 16px;display:none}
 .fav-strip.show{display:block}
-.fav-strip h3{font-size:14px;margin-bottom:6px}
+.fav-strip h3{font-size:14px;font-weight:500;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.fav-strip h3 svg{width:16px;height:16px}
 .fav-strip .fav-links{display:flex;gap:8px;flex-wrap:wrap}
-.fav-strip a{background:#fff;border:1px solid #fde68a;border-radius:999px;padding:6px 10px;text-decoration:none;font-weight:700;font-size:13px;color:#92400e}
-main{max-width:1080px;margin:0 auto;padding:0 16px 30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;transition:box-shadow .15s,transform .15s;animation:fade .3s ease}
-.card:hover{box-shadow:0 8px 24px rgba(0,0,0,.08);transform:translateY(-2px)}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fav-strip a{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-decoration:none;font-weight:500;font-size:13px;color:var(--ink);display:inline-flex;align-items:center;gap:6px;transition:background-color .15s var(--ease)}
+.fav-strip a:hover{background:#f5f5f4}
+.fav-strip a svg{width:16px;height:16px}
+main{max-width:1080px;margin:0 auto;padding:0 16px 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;animation:enter .35s var(--ease) both}
+@keyframes enter{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s var(--ease)}
+.card:hover{border-color:var(--line-dark)}
 .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.badge{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--red-soft);color:var(--red);border-radius:999px;padding:4px 9px;white-space:nowrap}
-.badge.health{background:#ecfdf5;color:var(--green)} .badge.utility{background:#eff6ff;color:#1d4ed8}
-.badge.helpline{background:#fef3c7;color:#92400e} .badge.transport{background:#f5f3ff;color:#6d28d9}
-.star{background:none;border:0;font-size:22px;cursor:pointer;color:#d4d4d8;line-height:1;padding:2px}
-.star.on{color:#f59e0b}
-.card h2{font-size:17px;line-height:1.3}
-.card h2 small{display:block;font-size:13px;color:var(--muted);font-weight:500}
-.card p{font-size:13.5px;color:var(--muted)}
-.numbers{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.badge{font-size:12px;font-weight:500;background:#f5f5f4;color:var(--muted);border-radius:8px;padding:4px 8px;white-space:nowrap}
+.badge.emergency{background:var(--red-soft);color:var(--red)}
+.star{background:none;border:0;cursor:pointer;color:var(--faint);line-height:1;padding:2px;display:inline-flex;align-items:center}
+.star svg{width:18px;height:18px}
+.star.on{color:var(--ink)}
+.star.on svg{fill:currentColor}
+.card h2{font-size:16px;line-height:1.3;font-weight:500}
+.card h2 small{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.card p{font-size:14px;color:var(--muted)}
+.numbers{display:flex;flex-direction:column;gap:8px;margin-top:4px}
 .num-row{display:flex;gap:8px;align-items:center}
-.call-btn{flex:1;display:flex;justify-content:space-between;align-items:center;background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-size:19px;border-radius:12px;padding:11px 14px}
+.call-btn{flex:1;display:flex;justify-content:space-between;align-items:center;background:var(--red);color:#fff;text-decoration:none;font-weight:500;font-size:20px;border-radius:10px;padding:12px 16px;font-variant-numeric:tabular-nums;transition:background-color .15s var(--ease)}
 .call-btn:hover{background:var(--red-dark)}
-.call-btn .lbl{font-size:11px;font-weight:600;opacity:.9}
-.copy-btn{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;cursor:pointer;font-size:13px;font-weight:700}
-.meta{font-size:12px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
-.meta b{color:var(--ink)}
-.free{color:var(--green);font-weight:700}
+.call-btn .lbl{font-size:12px;font-weight:500;opacity:.9;display:inline-flex;align-items:center;gap:6px}
+.call-btn .lbl svg{width:16px;height:16px}
+.copy-btn{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:500;transition:background-color .15s var(--ease),border-color .15s var(--ease)}
+.copy-btn:hover{background:#f5f5f4;border-color:var(--line-dark)}
+.copy-btn svg{width:16px;height:16px}
+.meta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.meta span{display:inline-flex;align-items:center;gap:4px}
+.meta svg{width:16px;height:16px}
+.meta b{color:var(--ink);font-weight:500}
+.free{color:var(--green);font-weight:500}
 .empty{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:32px;text-align:center;color:var(--muted);grid-column:1/-1}
-footer{max-width:1080px;margin:0 auto;padding:20px 16px 36px;color:var(--muted);font-size:13px}
-footer .warn{background:#fff;border-left:4px solid var(--red);border-radius:8px;padding:14px 16px;margin-bottom:14px;color:var(--ink)}
-.sources{font-size:12.5px}
+.empty b{font-weight:500}
+footer{max-width:1080px;margin:0 auto;padding:20px 16px 32px;color:var(--muted);font-size:13px}
+footer .warn{background:#fff;border-left:4px solid var(--red);border-radius:8px;padding:16px;margin-bottom:16px;color:var(--ink);display:flex;gap:8px;align-items:flex-start}
+footer .warn svg{width:18px;height:18px;color:var(--red);margin-top:2px}
+footer .warn b{font-weight:500}
+.sources{font-size:12px}
 .sources a{color:var(--red)}
 @media(max-width:480px){.call999 b{font-size:38px}.grid{grid-template-columns:1fr}}
 </style>
+
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">🚨 Emergency Numbers BD<small data-i18n="tagline">জরুরি নম্বর • বাংলাদেশ</small></div>
+  <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Emergency Numbers BD<small data-i18n="tagline">জরুরি নম্বর • বাংলাদেশ</small></span></div>
   <button class="lang-btn" id="langBtn" type="button">বাংলা</button>
 </header>
 
 <section class="hero">
   <h1 data-i18n="heroTitle">In an emergency, call 999 first.</h1>
   <p data-i18n="heroSub">Police, fire service and ambulance — one free number, 24 hours, from any phone in Bangladesh. Press 2 after dialling for English.</p>
-  <a class="call999" href="tel:999" aria-label="Call 999"><b>999</b><span data-i18n="callNow">CALL NOW • এখনই কল করুন</span></a>
+  <a class="call999" href="tel:999" aria-label="Call 999"><b>999</b><span data-i18n="callNow">Call now • এখনই কল করুন</span></a>
   <p class="note" data-i18n="heroNote">Free call • 24/7 • Works even with zero balance</p>
 </section>
 
 <div class="controls">
   <div class="search-wrap">
-    <input id="search" type="search" placeholder="Search — e.g. fire, hospital, gas, Dhaka, 16263…" aria-label="Search emergency numbers">
-    <span class="mag">⌕</span>
+    <input id="search" type="search" placeholder="Search" aria-label="Search emergency numbers">
+    <span class="mag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
   </div>
   <div class="chips" id="catChips" role="group" aria-label="Categories"></div>
   <div class="filter-row">
     <select id="divFilter" aria-label="Filter by division"></select>
-    <button class="chip fav" id="favOnlyBtn" type="button">★ <span data-i18n="favOnly">Favourites only</span></button>
+    <button class="chip fav" id="favOnlyBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-i18n="favOnly">Favourites only</span></button>
     <button class="chip" id="clearBtn" type="button" data-i18n="clear">Clear filters</button>
   </div>
-  <div class="fav-strip" id="favStrip"><h3 data-i18n="yourFavs">★ Your favourites — tap to call</h3><div class="fav-links" id="favLinks"></div></div>
+  <div class="fav-strip" id="favStrip"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-i18n="yourFavs">Your favourites — tap to call</span></h3><div class="fav-links" id="favLinks"></div></div>
   <p class="count" id="count"></p>
 </div>
 
 <main><div class="grid" id="grid"></div></main>
 
 <footer>
-  <div class="warn"><b data-i18n="warnTitle">⚠ Please confirm before you rely on it.</b><br><span data-i18n="warnBody">Numbers were verified against the sources below on 28 November 2026, but helplines do change. In a life-threatening emergency always call 999 first — do not wait while searching for a local number.</span></div>
+  <div class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><b data-i18n="warnTitle">Please confirm before you rely on it.</b><br><span data-i18n="warnBody">Numbers were verified against the sources below on 28 November 2026, but helplines do change. In a life-threatening emergency always call 999 first — do not wait while searching for a local number.</span></div></div>
   <p class="sources" data-i18n="sources">Sources checked 28 Nov 2026: Bangladesh National Portal (bangladesh.gov.bd) via The Daily Star / Prothom Alo / UNB reports on 999; Fire Service &amp; Civil Defence hotline 102 (Daily Star, 6 Jun 2024; UNB); DGHS Shasthyo Batayon 16263; Department of Women Affairs 109; Department of Social Services 1098; mediabangladesh.net &amp; healthindex.bd verified directories (Jul–Oct 2026); DESCO / DPDC / Titas Gas / Dhaka WASA hotlines; DGHS Facility Registry &amp; tertiary-hospital listings for hospital landlines. The old Fire Service number 16163 was retired on 31 Dec 2024 and is deliberately NOT listed.</p>
-  <p style="margin-top:10px">Emergency Numbers BD • <span data-i18n="offline">Works fully offline — all numbers are embedded in this page.</span> • Built by Nafiz (nafiz-xd)</p>
+  <p style="margin-top:8px">Emergency Numbers BD • <span data-i18n="offline">Works fully offline — all numbers are embedded in this page.</span> • Built by Nafiz (nafiz-xd)</p>
 </footer>
 
 <script>
@@ -151,21 +173,30 @@ const DATA=[
 const CATS=[["all","All","সব"],["emergency","Emergency","জরুরি"],["police","Police","পুলিশ"],["fire","Fire","ফায়ার"],["health","Health","স্বাস্থ্য"],["hospital","Hospitals","হাসপাতাল"],["utility","Utilities","ইউটিলিটি"],["helpline","Helplines","হেল্পলাইন"],["transport","Transport","পরিবহন"]];
 const DIVS=["All","National","Dhaka","Chattogram","Rajshahi","Sylhet","Rangpur","Barishal","Khulna","Mymensingh"];
 const I18N={
-en:{tagline:"জরুরি নম্বর • বাংলাদেশ",heroTitle:"In an emergency, call 999 first.",heroSub:"Police, fire service and ambulance — one free number, 24 hours, from any phone in Bangladesh. Press 2 after dialling for English.",callNow:"CALL NOW • এখনই কল করুন",heroNote:"Free call • 24/7 • Works even with zero balance",favOnly:"Favourites only",clear:"Clear filters",yourFavs:"★ Your favourites — tap to call",warnTitle:"⚠ Please confirm before you rely on it.",warnBody:"Numbers were verified against the sources below on 28 November 2026, but helplines do change. In a life-threatening emergency always call 999 first — do not wait while searching for a local number.",sources:"Sources checked 28 Nov 2026: Bangladesh National Portal (bangladesh.gov.bd) via The Daily Star / Prothom Alo / UNB reports on 999; Fire Service & Civil Defence hotline 102 (Daily Star, 6 Jun 2024; UNB); DGHS Shasthyo Batayon 16263; Department of Women Affairs 109; Department of Social Services 1098; mediabangladesh.net & healthindex.bd verified directories (Jul–Oct 2026); DESCO / DPDC / Titas Gas / Dhaka WASA hotlines; DGHS Facility Registry & tertiary-hospital listings for hospital landlines. The old Fire Service number 16163 was retired on 31 Dec 2024 and is deliberately NOT listed.",offline:"Works fully offline — all numbers are embedded in this page.",call:"Call",copied:"Copied!",noResults:"No numbers match. Try a different search, or call 999 in an emergency.",showing:"showing",of:"of",numbers:"numbers",fav:"Favourite",unfav:"Remove favourite"},
-bn:{tagline:"Emergency Numbers • Bangladesh",heroTitle:"জরুরি অবস্থায় আগে ৯৯৯-এ কল করুন।",heroSub:"পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স — একটি ফ্রি নম্বর, ২৪ ঘণ্টা, বাংলাদেশের যেকোনো ফোন থেকে। ইংরেজির জন্য ডায়ালের পর ২ চাপুন।",callNow:"এখনই কল করুন • CALL NOW",heroNote:"ফ্রি কল • ২৪/৭ • জিরো ব্যালেন্সেও চলে",favOnly:"শুধু প্রিয় নম্বর",clear:"ফিল্টার মুছুন",yourFavs:"★ আপনার প্রিয় নম্বর — কল করতে ট্যাপ করুন",warnTitle:"⚠ ব্যবহারের আগে যাচাই করে নিন।",warnBody:"নম্বরগুলো নিচের উৎস থেকে ২৮ নভেম্বর ২০২৬ যাচাই করা হয়েছে, তবে হেল্পলাইন বদলাতে পারে। জীবন-মরণ সংকটে সবসময় আগে ৯৯৯-এ কল করুন — স্থানীয় নম্বর খুঁজতে দেরি করবেন না।",sources:"উৎস (২৮ নভে ২০২৬ যাচাই): বাংলাদেশ জাতীয় পোর্টাল (bangladesh.gov.bd), দ্য ডেইলি স্টার / প্রথম আলো / ইউএনবি (৯৯৯); ফায়ার সার্ভিস হটলাইন ১০২ (ডেইলি স্টার, ৬ জুন ২০২৪; ইউএনবি); স্বাস্থ্য অধিদপ্তর স্বাস্থ্য বাতায়ন ১৬২৬৩; নারী ও শিশু ১০৯; শিশু হেল্পলাইন ১০৯৮; mediabangladesh.net ও healthindex.bd যাচাইকৃত তালিকা; ডেসকো / ডিপিডিসি / তিতাস গ্যাস / ঢাকা ওয়াসা হটলাইন; ডিজিএইচএস ফ্যাসিলিটি রেজিস্ট্রি ও হাসপাতাল তালিকা। পুরোনো ফায়ার নম্বর ১৬১৬৩ ৩১ ডিসে ২০২৪ বন্ধ হয়ে গেছে, তাই তালিকায় নেই।",offline:"সম্পূর্ণ অফলাইনে চলে — সব নম্বর এই পাতায় সংরক্ষিত।",call:"কল করুন",copied:"কপি হয়েছে!",noResults:"কোনো নম্বর মেলেনি। অন্য কিছু লিখে খুঁজুন, অথবা জরুরি অবস্থায় ৯৯৯-এ কল করুন।",showing:"দেখানো হচ্ছে",of:"/ মোট",numbers:"টি নম্বর",fav:"প্রিয় করুন",unfav:"প্রিয় থেকে সরান"}};
+en:{tagline:"জরুরি নম্বর • বাংলাদেশ",heroTitle:"In an emergency, call 999 first",heroSub:"Police, fire service and ambulance — one free number, 24 hours, from any phone in Bangladesh. Press 2 after dialling for English",callNow:"Call now • এখনই কল করুন",heroNote:"Free call • 24/7 • Works even with zero balance",favOnly:"Favourites only",clear:"Clear filters",yourFavs:"Your favourites — tap to call",warnTitle:"Please confirm before you rely on it.",warnBody:"Numbers were verified against the sources below on 28 November 2026, but helplines do change. In a life-threatening emergency always call 999 first — do not wait while searching for a local number.",sources:"Sources checked 28 Nov 2026: Bangladesh National Portal (bangladesh.gov.bd) via The Daily Star / Prothom Alo / UNB reports on 999; Fire Service & Civil Defence hotline 102 (Daily Star, 6 Jun 2024; UNB); DGHS Shasthyo Batayon 16263; Department of Women Affairs 109; Department of Social Services 1098; mediabangladesh.net & healthindex.bd verified directories (Jul–Oct 2026); DESCO / DPDC / Titas Gas / Dhaka WASA hotlines; DGHS Facility Registry & tertiary-hospital listings for hospital landlines. The old Fire Service number 16163 was retired on 31 Dec 2024 and is deliberately NOT listed.",offline:"Works fully offline — all numbers are embedded in this page.",call:"Call",copied:"Copied",noResults:"No numbers match. Try a different search, or call 999 in an emergency.",showing:"showing",of:"of",numbers:"numbers",fav:"Favourite",unfav:"Remove favourite"},
+bn:{tagline:"Emergency Numbers • Bangladesh",heroTitle:"জরুরি অবস্থায় আগে ৯৯৯-এ কল করুন",heroSub:"পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স — একটি ফ্রি নম্বর, ২৪ ঘণ্টা, বাংলাদেশের যেকোনো ফোন থেকে। ইংরেজির জন্য ডায়ালের পর ২ চাপুন",callNow:"এখনই কল করুন • Call now",heroNote:"ফ্রি কল • ২৪/৭ • জিরো ব্যালেন্সেও চলে",favOnly:"শুধু প্রিয় নম্বর",clear:"ফিল্টার মুছুন",yourFavs:"আপনার প্রিয় নম্বর — কল করতে ট্যাপ করুন",warnTitle:"ব্যবহারের আগে যাচাই করে নিন।",warnBody:"নম্বরগুলো নিচের উৎস থেকে ২৮ নভেম্বর ২০২৬ যাচাই করা হয়েছে, তবে হেল্পলাইন বদলাতে পারে। জীবন-মরণ সংকটে সবসময় আগে ৯৯৯-এ কল করুন — স্থানীয় নম্বর খুঁজতে দেরি করবেন না।",sources:"উৎস (২৮ নভে ২০২৬ যাচাই): বাংলাদেশ জাতীয় পোর্টাল (bangladesh.gov.bd), দ্য ডেইলি স্টার / প্রথম আলো / ইউএনবি (৯৯৯); ফায়ার সার্ভিস হটলাইন ১০২ (ডেইলি স্টার, ৬ জুন ২০২৪; ইউএনবি); স্বাস্থ্য অধিদপ্তর স্বাস্থ্য বাতায়ন ১৬২৬৩; নারী ও শিশু ১০৯; শিশু হেল্পলাইন ১০৯৮; mediabangladesh.net ও healthindex.bd যাচাইকৃত তালিকা; ডেসকো / ডিপিডিসি / তিতাস গ্যাস / ঢাকা ওয়াসা হটলাইন; ডিজিএইচএস ফ্যাসিলিটি রেজিস্ট্রি ও হাসপাতাল তালিকা। পুরোনো ফায়ার নম্বর ১৬১৬৩ ৩১ ডিসে ২০২৪ বন্ধ হয়ে গেছে, তাই তালিকায় নেই।",offline:"সম্পূর্ণ অফলাইনে চলে — সব নম্বর এই পাতায় সংরক্ষিত।",call:"কল করুন",copied:"কপি হয়েছে",noResults:"কোনো নম্বর মেলেনি। অন্য কিছু লিখে খুঁজুন, অথবা জরুরি অবস্থায় ৯৯৯-এ কল করুন।",showing:"দেখানো হচ্ছে",of:"/ মোট",numbers:"টি নম্বর",fav:"প্রিয় করুন",unfav:"প্রিয় থেকে সরান"}};
 let lang="en", cat="all", div="All", q="", favOnly=false;
 let favs=new Set(JSON.parse(localStorage.getItem("enbd_favs")||"[]"));
 const $=s=>document.querySelector(s);
+const IC=(inner)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+const ICONS={
+phone:IC('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>'),
+clock:IC('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'),
+check:IC('<polyline points="20 6 9 17 4 12"/>'),
+copy:IC('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
+star:IC('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>')
+};
 function t(k){return I18N[lang][k]||k}
 function catLabel(c){const f=CATS.find(x=>x[0]===c);return lang==="bn"?f[2]:f[1]}
 function renderChips(){$("#catChips").innerHTML=CATS.map(c=>`<button type="button" class="chip${cat===c[0]?" active":""}" data-cat="${c[0]}">${lang==="bn"?c[2]:c[1]}</button>`).join("");
 document.querySelectorAll("#catChips .chip").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;render();});}
-function renderDivs(){const sel=$("#divFilter");sel.innerHTML=DIVS.map(d=>`<option value="${d}"${div===d?" selected":""}>${d==="All"?(lang==="bn"?"সব বিভাগ":"All divisions"):d}</option>`).join("");}
+let divsBuiltFor=null;
+function renderDivs(){const sel=$("#divFilter");if(divsBuiltFor===lang){sel.value=div;return;}divsBuiltFor=lang;sel.innerHTML=DIVS.map(d=>`<option value="${d}"${div===d?" selected":""}>${d==="All"?(lang==="bn"?"সব বিভাগ":"All divisions"):d}</option>`).join("");}
 function render(){
   renderChips();renderDivs();
   document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(I18N[lang][k])el.textContent=I18N[lang][k];});
   $("#langBtn").textContent=lang==="en"?"বাংলা":"English";
-  $("#search").placeholder=lang==="bn"?"খুঁজুন — যেমন: আগুন, হাসপাতাল, গ্যাস, ঢাকা, ১৬২৬৩…":"Search — e.g. fire, hospital, gas, Dhaka, 16263…";
+  $("#search").placeholder=lang==="bn"?"খুঁজুন":"Search";
   $("#favOnlyBtn").classList.toggle("active",favOnly);
   const needle=q.trim().toLowerCase();
   const list=DATA.filter(e=>{
@@ -183,17 +214,17 @@ function render(){
   else grid.innerHTML=list.map(e=>{
     const name=lang==="bn"?e.bn:e.en, desc=lang==="bn"?e.desc_bn:e.desc_en;
     return `<article class="card" data-id="${e.id}">
-    <div class="card-top"><span class="badge ${e.cat==="health"||e.cat==="hospital"?"health":e.cat==="utility"?"utility":e.cat==="helpline"?"helpline":e.cat==="transport"?"transport":""}">${catLabel(e.cat)} • ${e.div}</span>
-    <button type="button" class="star${favs.has(e.id)?" on":""}" data-fav="${e.id}" aria-label="${favs.has(e.id)?t("unfav"):t("fav")}">★</button></div>
+    <div class="card-top"><span class="badge${e.cat==="emergency"?" emergency":""}">${catLabel(e.cat)} • ${e.div}</span>
+    <button type="button" class="star${favs.has(e.id)?" on":""}" data-fav="${e.id}" aria-label="${favs.has(e.id)?t("unfav"):t("fav")}">${ICONS.star}</button></div>
     <h2>${name}<small>${lang==="bn"?e.en:e.bn}</small></h2><p>${desc}</p>
-    <div class="numbers">${e.nums.map(n=>`<div class="num-row"><a class="call-btn" href="tel:${n.t}"><span>${n.d}</span><span class="lbl">📞 ${t("call")}</span></a><button type="button" class="copy-btn" data-copy="${n.d}">⧉</button></div>`).join("")}</div>
-    <div class="meta"><span>🕐 ${e.hours}</span>${e.free?`<span class="free">✓ ${lang==="bn"?"ফ্রি":"Free"}</span>`:""}</div>
+    <div class="numbers">${e.nums.map(n=>`<div class="num-row"><a class="call-btn" href="tel:${n.t}"><span>${n.d}</span><span class="lbl">${ICONS.phone}${t("call")}</span></a><button type="button" class="copy-btn" data-copy="${n.d}" aria-label="Copy ${n.d}">${ICONS.copy}</button></div>`).join("")}</div>
+    <div class="meta"><span>${ICONS.clock}${e.hours}</span>${e.free?`<span class="free">${ICONS.check}${lang==="bn"?"ফ্রি":"Free"}</span>`:""}</div>
     </article>`;}).join("");
   grid.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{const id=b.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);localStorage.setItem("enbd_favs",JSON.stringify([...favs]));render();});
-  grid.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="✓ "+t("copied");setTimeout(render,1200);}catch(e){b.textContent=b.dataset.copy;}});
+  grid.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.innerHTML=ICONS.check+"<span>"+t("copied")+"</span>";setTimeout(()=>{b.innerHTML=ICONS.copy;},1200);}catch(e){b.textContent=b.dataset.copy;}});
   const favList=DATA.filter(e=>favs.has(e.id));
   $("#favStrip").classList.toggle("show",favList.length>0);
-  $("#favLinks").innerHTML=favList.map(e=>`<a href="tel:${e.nums[0].t}">★ ${lang==="bn"?e.bn:e.en} — ${e.nums[0].d}</a>`).join("");
+  $("#favLinks").innerHTML=favList.map(e=>`<a href="tel:${e.nums[0].t}">${ICONS.star}${lang==="bn"?e.bn:e.en} — ${e.nums[0].d}</a>`).join("");
 }
 $("#search").addEventListener("input",e=>{q=e.target.value;render();});
 $("#divFilter").addEventListener("change",e=>{div=e.target.value;render();});
